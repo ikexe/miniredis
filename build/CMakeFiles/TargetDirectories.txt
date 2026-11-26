@@ -1,0 +1,3 @@
+/home/ikexe/Projects/Winter '26/Self Projects/miniredis/build/CMakeFiles/miniredis.dir
+/home/ikexe/Projects/Winter '26/Self Projects/miniredis/build/CMakeFiles/edit_cache.dir
+/home/ikexe/Projects/Winter '26/Self Projects/miniredis/build/CMakeFiles/rebuild_cache.dir
