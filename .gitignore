@@ -1,0 +1,15 @@
+# Build files
+build/
+cmake-build-*/
+
+# Object files
+*.o
+*.a
+*.so
+
+# Executables
+miniredis
+
+# Editor files
+.vscode/
+.idea/
