@@ -149,4 +149,6 @@ CMakeFiles/miniredis.dir/src/main.cpp.o: \
  /usr/include/c++/16/bits/hashtable_policy.h \
  /usr/include/c++/16/ext/aligned_buffer.h \
  /usr/include/c++/16/bits/enable_special_members.h \
- /usr/include/c++/16/bits/node_handle.h
+ /usr/include/c++/16/bits/node_handle.h \
+ /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/command.hpp \
+ /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/store.hpp

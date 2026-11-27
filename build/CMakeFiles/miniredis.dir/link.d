@@ -4,6 +4,7 @@ miniredis: \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o \
   CMakeFiles/miniredis.dir/src/main.cpp.o \
   CMakeFiles/miniredis.dir/src/store.cpp.o \
+  CMakeFiles/miniredis.dir/src/command.cpp.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
@@ -45,6 +46,8 @@ miniredis: \
 CMakeFiles/miniredis.dir/src/main.cpp.o:
 
 CMakeFiles/miniredis.dir/src/store.cpp.o:
+
+CMakeFiles/miniredis.dir/src/command.cpp.o:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so:
 

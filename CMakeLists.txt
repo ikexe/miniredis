@@ -10,6 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(miniredis
     src/main.cpp
     src/store.cpp
+    src/command.cpp
 )
 
 target_include_directories(miniredis PRIVATE include)

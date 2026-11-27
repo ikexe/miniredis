@@ -1,25 +1,30 @@
 
 #include <iostream>
+#include <string>
+
 #include "store.hpp"
+#include "command.hpp"
 
 int main() {
     Store db;
 
-    db.set("name", "Ishan");
-    db.set("language", "C++");
+    std::string input;
 
-    std::string value;
+    std::cout << "MiniRedis CLI\n";
 
-    if (db.get("name", value)) {
-        std::cout << value << '\n';
+    while (true) {
+        std::cout << "miniredis> ";
+
+        if (!std::getline(std::cin, input)) {
+            break;
+        }
+
+        std::string response = processCommand(db, input);
+
+        if (!response.empty()) {
+            std::cout << response << '\n';
+        }
     }
-
-    std::cout << db.exists("language") << '\n';
-
-    db.del("language");
-
-    std::cout << db.exists("language") << '\n';
-    std::cout << db.size() << '\n';
 
     return 0;
 }
