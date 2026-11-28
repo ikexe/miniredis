@@ -4,6 +4,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/miniredis.dir/src/command.cpp.o.d"
   "CMakeFiles/miniredis.dir/src/main.cpp.o"
   "CMakeFiles/miniredis.dir/src/main.cpp.o.d"
+  "CMakeFiles/miniredis.dir/src/server.cpp.o"
+  "CMakeFiles/miniredis.dir/src/server.cpp.o.d"
   "CMakeFiles/miniredis.dir/src/store.cpp.o"
   "CMakeFiles/miniredis.dir/src/store.cpp.o.d"
   "miniredis"

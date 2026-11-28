@@ -1,1 +1,1 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/miniredis.dir/link.d CMakeFiles/miniredis.dir/src/main.cpp.o CMakeFiles/miniredis.dir/src/store.cpp.o CMakeFiles/miniredis.dir/src/command.cpp.o -o miniredis
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/miniredis.dir/link.d CMakeFiles/miniredis.dir/src/main.cpp.o CMakeFiles/miniredis.dir/src/store.cpp.o CMakeFiles/miniredis.dir/src/command.cpp.o CMakeFiles/miniredis.dir/src/server.cpp.o -o miniredis
