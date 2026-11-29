@@ -6,6 +6,7 @@ miniredis: \
   CMakeFiles/miniredis.dir/src/store.cpp.o \
   CMakeFiles/miniredis.dir/src/command.cpp.o \
   CMakeFiles/miniredis.dir/src/server.cpp.o \
+  CMakeFiles/miniredis.dir/src/resp.cpp.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
@@ -51,6 +52,8 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 CMakeFiles/miniredis.dir/src/command.cpp.o:
 
 CMakeFiles/miniredis.dir/src/server.cpp.o:
+
+CMakeFiles/miniredis.dir/src/resp.cpp.o:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so:
 

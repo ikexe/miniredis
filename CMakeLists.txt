@@ -12,6 +12,7 @@ add_executable(miniredis
     src/store.cpp
     src/command.cpp
     src/server.cpp
+    src/resp.cpp
 )
 
 target_include_directories(miniredis PRIVATE include)

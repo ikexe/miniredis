@@ -13,3 +13,6 @@ miniredis
 # Editor files
 .vscode/
 .idea/
+
+# Testing code
+src/tmp.cpp

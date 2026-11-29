@@ -177,6 +177,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniredis.dir/build.make CMakeFiles/miniredis.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/resp.o: src/resp.cpp.o
+.PHONY : src/resp.o
+
+# target to build an object file
+src/resp.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniredis.dir/build.make CMakeFiles/miniredis.dir/src/resp.cpp.o
+.PHONY : src/resp.cpp.o
+
+src/resp.i: src/resp.cpp.i
+.PHONY : src/resp.i
+
+# target to preprocess a source file
+src/resp.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniredis.dir/build.make CMakeFiles/miniredis.dir/src/resp.cpp.i
+.PHONY : src/resp.cpp.i
+
+src/resp.s: src/resp.cpp.s
+.PHONY : src/resp.s
+
+# target to generate assembly for a file
+src/resp.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/miniredis.dir/build.make CMakeFiles/miniredis.dir/src/resp.cpp.s
+.PHONY : src/resp.cpp.s
+
 src/server.o: src/server.cpp.o
 .PHONY : src/server.o
 
@@ -240,6 +264,9 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/resp.o"
+	@echo "... src/resp.i"
+	@echo "... src/resp.s"
 	@echo "... src/server.o"
 	@echo "... src/server.i"
 	@echo "... src/server.s"
