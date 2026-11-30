@@ -16,3 +16,4 @@ miniredis
 
 # Testing code
 src/tmp.cpp
+src/test.py

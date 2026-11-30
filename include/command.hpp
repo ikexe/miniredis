@@ -4,7 +4,8 @@
 
 #include <string>
 #include "store.hpp"
+#include <vector>
 
-std::string processCommand(Store& db, const std::string& input);
+std::string processCommand(Store& db, const std::vector<std::string>& args);
 
 #endif

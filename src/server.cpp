@@ -1,9 +1,11 @@
 
 #include "server.hpp"
 #include "command.hpp"
+#include "resp.hpp"
 
 #include <iostream>
 #include <string>
+#include <vector>
 #include <cstring>
 #include <cerrno>
 
@@ -128,28 +130,63 @@ int runServer(Store& db) {
             pending.append(buffer,
                            static_cast<size_t>(bytes_received));
 
-            size_t newline;
+            // Process every complete RESP command
+            while (!pending.empty()) {
 
-            // Process every complete command
-            while ((newline = pending.find('\n'))
-                   != std::string::npos) {
+                std::vector<std::string> args;
+                size_t bytes_consumed = 0;
 
-                std::string input = pending.substr(0, newline);
+                ParseStatus status = parseRESPCommand(
+                    pending,
+                    args,
+                    bytes_consumed
+                );
 
-                pending.erase(0, newline + 1);
-
-                // Remove carriage return from CRLF input
-                if (!input.empty() && input.back() == '\r') {
-                    input.pop_back();
+                // We need more data before we can process this command.
+                if (status == ParseStatus::INCOMPLETE) {
+                    break;
                 }
 
-                std::string response = processCommand(db, input);
+                // The client sent invalid RESP data.
+                if (status == ParseStatus::ERROR) {
+                    sendAll(client_fd, "-ERR Protocol error\r\n");
+                    client_alive = false;
+                    break;
+                }
 
-                if (!sendAll(client_fd, response + "\n")) {
+                // Remove the command we have just parsed.
+                pending.erase(0, bytes_consumed);
+
+                // Execute the command.
+                std::string response = processCommand(db, args);
+
+                // Encode the response in RESP format.
+                std::string encoded_response;
+
+                if (response == "OK" || response == "PONG") {
+                    encoded_response = "+" + response + "\r\n";
+                }
+                else if (response == "(nil)") {
+                    encoded_response = "$-1\r\n";
+                }
+                else if (response.rfind("(integer) ", 0) == 0) {
+                    encoded_response = ":" + response.substr(10) + "\r\n";
+                }
+                else if (response.rfind("ERR ", 0) == 0) {
+                    encoded_response = "-" + response + "\r\n";
+                }
+                else {
+                    encoded_response =
+                        "$" + std::to_string(response.size()) +
+                        "\r\n" + response + "\r\n";
+                }
+
+                if (!sendAll(client_fd, encoded_response)) {
                     client_alive = false;
                     break;
                 }
             }
+
 
             // Stop receiving if sending a response failed
             if (!client_alive) {
