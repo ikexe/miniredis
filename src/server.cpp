@@ -158,27 +158,33 @@ int runServer(Store& db) {
                 pending.erase(0, bytes_consumed);
 
                 // Execute the command.
-                std::string response = processCommand(db, args);
+                CommandResult result = processCommand(db, args);
 
-                // Encode the response in RESP format.
                 std::string encoded_response;
 
-                if (response == "OK" || response == "PONG") {
-                    encoded_response = "+" + response + "\r\n";
-                }
-                else if (response == "(nil)") {
-                    encoded_response = "$-1\r\n";
-                }
-                else if (response.rfind("(integer) ", 0) == 0) {
-                    encoded_response = ":" + response.substr(10) + "\r\n";
-                }
-                else if (response.rfind("ERR ", 0) == 0) {
-                    encoded_response = "-" + response + "\r\n";
-                }
-                else {
-                    encoded_response =
-                        "$" + std::to_string(response.size()) +
-                        "\r\n" + response + "\r\n";
+                switch (result.type) {
+
+                    case ResponseType::SIMPLE_STRING:
+                        encoded_response = "+" + result.value + "\r\n";
+                        break;
+
+                    case ResponseType::ERROR:
+                        encoded_response = "-" + result.value + "\r\n";
+                        break;
+
+                    case ResponseType::INTEGER:
+                        encoded_response = ":" + result.value + "\r\n";
+                        break;
+
+                    case ResponseType::BULK_STRING:
+                        encoded_response =
+                            "$" + std::to_string(result.value.size()) +
+                            "\r\n" + result.value + "\r\n";
+                        break;
+
+                    case ResponseType::NULL_BULK_STRING:
+                        encoded_response = "$-1\r\n";
+                        break;
                 }
 
                 if (!sendAll(client_fd, encoded_response)) {

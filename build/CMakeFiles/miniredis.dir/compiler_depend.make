@@ -503,6 +503,7 @@ CMakeFiles/miniredis.dir/src/resp.cpp.o: /home/ikexe/Projects/Winter\ '26/Self\ 
 
 CMakeFiles/miniredis.dir/src/server.cpp.o: /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/src/server.cpp \
   /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/command.hpp \
+  /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/resp.hpp \
   /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/server.hpp \
   /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/store.hpp \
   /usr/include/alloca.h \
