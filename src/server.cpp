@@ -3,6 +3,7 @@
 #include "command.hpp"
 #include "resp.hpp"
 
+#include <functional>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -11,6 +12,7 @@
 
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <thread>
 #include <unistd.h>
 
 bool sendAll(int client_fd, const std::string& message) {
@@ -40,7 +42,98 @@ bool sendAll(int client_fd, const std::string& message) {
 
     return true;
 }
+void handleClient(Store& db, int client_fd) {
 
+    std::cout << "Client connected\n";
+
+    char buffer[1024];
+    std::string pending;
+    bool client_alive = true;
+
+    while (client_alive) {
+
+        ssize_t bytes_received = recv(
+            client_fd,
+            buffer,
+            sizeof(buffer),
+            0
+        );
+
+        if (bytes_received <= 0) {
+            break;
+        }
+
+        pending.append(
+            buffer,
+            static_cast<size_t>(bytes_received)
+        );
+
+        while (!pending.empty()) {
+
+            std::vector<std::string> args;
+            size_t bytes_consumed = 0;
+
+            ParseStatus status = parseRESPCommand(
+                pending,
+                args,
+                bytes_consumed
+            );
+
+            if (status == ParseStatus::INCOMPLETE) {
+                break;
+            }
+
+            if (status == ParseStatus::ERROR) {
+                sendAll(client_fd, "-ERR Protocol error\r\n");
+                client_alive = false;
+                break;
+            }
+
+            pending.erase(0, bytes_consumed);
+
+            CommandResult result = processCommand(db, args);
+
+            std::string encoded_response;
+
+            switch (result.type) {
+
+                case ResponseType::SIMPLE_STRING:
+                    encoded_response = "+" + result.value + "\r\n";
+                    break;
+
+                case ResponseType::ERROR:
+                    encoded_response = "-" + result.value + "\r\n";
+                    break;
+
+                case ResponseType::INTEGER:
+                    encoded_response = ":" + result.value + "\r\n";
+                    break;
+
+                case ResponseType::BULK_STRING:
+                    encoded_response =
+                        "$" + std::to_string(result.value.size()) +
+                        "\r\n" + result.value + "\r\n";
+                    break;
+
+                case ResponseType::NULL_BULK_STRING:
+                    encoded_response = "$-1\r\n";
+                    break;
+            }
+
+            if (!sendAll(client_fd, encoded_response)) {
+                client_alive = false;
+                break;
+            }
+        }
+
+        if (!client_alive) {
+            break;
+        }
+    }
+
+    close(client_fd);
+    std::cout << "Client disconnected\n";
+}
 int runServer(Store& db) {
 
     // 1. Create socket
@@ -107,102 +200,13 @@ int runServer(Store& db) {
             continue;
         }
 
-        std::cout << "Client connected\n";
+        std::thread client_thread(
+            handleClient,
+            std::ref(db),
+            client_fd
+        );
 
-        char buffer[1024];
-        std::string pending;
-        bool client_alive = true;
-
-        // 6. Receive commands from client
-        while (client_alive) {
-
-            ssize_t bytes_received = recv(
-                client_fd,
-                buffer,
-                sizeof(buffer),
-                0
-            );
-
-            if (bytes_received <= 0) {
-                break;
-            }
-
-            pending.append(buffer,
-                           static_cast<size_t>(bytes_received));
-
-            // Process every complete RESP command
-            while (!pending.empty()) {
-
-                std::vector<std::string> args;
-                size_t bytes_consumed = 0;
-
-                ParseStatus status = parseRESPCommand(
-                    pending,
-                    args,
-                    bytes_consumed
-                );
-
-                // We need more data before we can process this command.
-                if (status == ParseStatus::INCOMPLETE) {
-                    break;
-                }
-
-                // The client sent invalid RESP data.
-                if (status == ParseStatus::ERROR) {
-                    sendAll(client_fd, "-ERR Protocol error\r\n");
-                    client_alive = false;
-                    break;
-                }
-
-                // Remove the command we have just parsed.
-                pending.erase(0, bytes_consumed);
-
-                // Execute the command.
-                CommandResult result = processCommand(db, args);
-
-                std::string encoded_response;
-
-                switch (result.type) {
-
-                    case ResponseType::SIMPLE_STRING:
-                        encoded_response = "+" + result.value + "\r\n";
-                        break;
-
-                    case ResponseType::ERROR:
-                        encoded_response = "-" + result.value + "\r\n";
-                        break;
-
-                    case ResponseType::INTEGER:
-                        encoded_response = ":" + result.value + "\r\n";
-                        break;
-
-                    case ResponseType::BULK_STRING:
-                        encoded_response =
-                            "$" + std::to_string(result.value.size()) +
-                            "\r\n" + result.value + "\r\n";
-                        break;
-
-                    case ResponseType::NULL_BULK_STRING:
-                        encoded_response = "$-1\r\n";
-                        break;
-                }
-
-                if (!sendAll(client_fd, encoded_response)) {
-                    client_alive = false;
-                    break;
-                }
-            }
-
-
-            // Stop receiving if sending a response failed
-            if (!client_alive) {
-                break;
-            }
-
-        }
-
-        close(client_fd);
-        std::cout << "Client disconnected\n";
+        client_thread.detach();
     }
 
     close(server_fd);
