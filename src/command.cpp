@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 
 using namespace std;
 
@@ -63,6 +64,70 @@ CommandResult processCommand(
         return {
             ResponseType::INTEGER,
             to_string(db.exists(args[1]))
+        };
+    }
+    else if (command == "INCR") {
+        if (args.size() != 2) {
+            return {ResponseType::ERROR, "ERR wrong number of arguments"};
+        }
+
+        long long new_value;
+
+        IncrStatus status = db.incr(args[1], new_value);
+
+        if (status == IncrStatus::SUCCESS) {
+            return {
+                ResponseType::INTEGER,
+                std::to_string(new_value)
+            };
+        }
+
+        return {
+            ResponseType::ERROR,
+            "ERR value is not an integer or out of range"
+        };
+    }
+    else if (command == "EXPIRE") {
+        if (args.size() != 3) {
+            return {ResponseType::ERROR, "ERR wrong number of arguments"};
+        }
+
+        long long seconds;
+
+        auto result = std::from_chars(
+            args[2].data(),
+            args[2].data() + args[2].size(),
+            seconds
+        );
+
+        if (result.ec != std::errc{} ||
+            result.ptr != args[2].data() + args[2].size()) {
+            return {ResponseType::ERROR, "ERR invalid integer"};
+        }
+
+        return {
+            ResponseType::INTEGER,
+            std::to_string(db.expire(args[1], seconds))
+        };
+    }
+    else if (command == "TTL") {
+        if (args.size() != 2) {
+            return {ResponseType::ERROR, "ERR wrong number of arguments"};
+        }
+
+        return {
+            ResponseType::INTEGER,
+            std::to_string(db.ttl(args[1]))
+        };
+    }
+    else if (command == "PERSIST") {
+        if (args.size() != 2) {
+            return {ResponseType::ERROR, "ERR wrong number of arguments"};
+        }
+
+        return {
+            ResponseType::INTEGER,
+            std::to_string(db.persist(args[1]))
         };
     }
     else if (command == "SIZE") {

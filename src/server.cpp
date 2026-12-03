@@ -180,6 +180,7 @@ int runServer(Store& db) {
     std::cout << "Listening on port 6379...\n";
 
     // 5. Accept clients
+    std::vector<std::thread> client_threads;
     while (true) {
 
         sockaddr_in client_address{};
@@ -200,13 +201,13 @@ int runServer(Store& db) {
             continue;
         }
 
-        std::thread client_thread(
+        client_threads.emplace_back(
             handleClient,
             std::ref(db),
             client_fd
         );
 
-        client_thread.detach();
+
     }
 
     close(server_fd);

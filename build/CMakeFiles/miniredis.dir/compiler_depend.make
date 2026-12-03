@@ -683,14 +683,21 @@ CMakeFiles/miniredis.dir/src/server.cpp.o: /home/ikexe/Projects/Winter\ '26/Self
   /usr/include/bits/wchar.h \
   /usr/include/bits/wctype-wchar.h \
   /usr/include/bits/wordsize.h \
+  /usr/include/c++/16/array \
+  /usr/include/c++/16/atomic \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
   /usr/include/c++/16/bits/alloc_traits.h \
   /usr/include/c++/16/bits/allocator.h \
+  /usr/include/c++/16/bits/atomic_base.h \
+  /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+  /usr/include/c++/16/bits/atomic_timed_wait.h \
+  /usr/include/c++/16/bits/atomic_wait.h \
   /usr/include/c++/16/bits/basic_ios.h \
   /usr/include/c++/16/bits/basic_ios.tcc \
   /usr/include/c++/16/bits/basic_string.h \
   /usr/include/c++/16/bits/basic_string.tcc \
+  /usr/include/c++/16/bits/binders.h \
   /usr/include/c++/16/bits/char_traits.h \
   /usr/include/c++/16/bits/charconv.h \
   /usr/include/c++/16/bits/chrono.h \
@@ -738,9 +745,13 @@ CMakeFiles/miniredis.dir/src/server.cpp.o: /home/ikexe/Projects/Winter\ '26/Self
   /usr/include/c++/16/bits/ranges_base.h \
   /usr/include/c++/16/bits/ranges_cmp.h \
   /usr/include/c++/16/bits/ranges_util.h \
+  /usr/include/c++/16/bits/refwrap.h \
   /usr/include/c++/16/bits/requires_hosted.h \
+  /usr/include/c++/16/bits/semaphore_base.h \
   /usr/include/c++/16/bits/std_abs.h \
+  /usr/include/c++/16/bits/std_function.h \
   /usr/include/c++/16/bits/std_mutex.h \
+  /usr/include/c++/16/bits/std_thread.h \
   /usr/include/c++/16/bits/stdexcept_except.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
@@ -758,7 +769,9 @@ CMakeFiles/miniredis.dir/src/server.cpp.o: /home/ikexe/Projects/Winter\ '26/Self
   /usr/include/c++/16/bits/streambuf_iterator.h \
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
+  /usr/include/c++/16/bits/this_thread_sleep.h \
   /usr/include/c++/16/bits/unique_lock.h \
+  /usr/include/c++/16/bits/unique_ptr.h \
   /usr/include/c++/16/bits/unordered_map.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
@@ -787,6 +800,7 @@ CMakeFiles/miniredis.dir/src/server.cpp.o: /home/ikexe/Projects/Winter\ '26/Self
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/string_conversions.h \
   /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/functional \
   /usr/include/c++/16/initializer_list \
   /usr/include/c++/16/ios \
   /usr/include/c++/16/iosfwd \
@@ -799,11 +813,14 @@ CMakeFiles/miniredis.dir/src/server.cpp.o: /home/ikexe/Projects/Winter\ '26/Self
   /usr/include/c++/16/ostream \
   /usr/include/c++/16/pstl/pstl_config.h \
   /usr/include/c++/16/ratio \
+  /usr/include/c++/16/semaphore \
   /usr/include/c++/16/stdexcept \
+  /usr/include/c++/16/stop_token \
   /usr/include/c++/16/streambuf \
   /usr/include/c++/16/string \
   /usr/include/c++/16/string_view \
   /usr/include/c++/16/system_error \
+  /usr/include/c++/16/thread \
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
@@ -847,6 +864,7 @@ CMakeFiles/miniredis.dir/src/server.cpp.o: /home/ikexe/Projects/Winter\ '26/Self
   /usr/include/sys/select.h \
   /usr/include/sys/single_threaded.h \
   /usr/include/sys/socket.h \
+  /usr/include/sys/time.h \
   /usr/include/sys/types.h \
   /usr/include/time.h \
   /usr/include/unistd.h \
@@ -993,6 +1011,7 @@ CMakeFiles/miniredis.dir/src/store.cpp.o: /home/ikexe/Projects/Winter\ '26/Self\
   /usr/include/c++/16/bits/version.h \
   /usr/include/c++/16/cctype \
   /usr/include/c++/16/cerrno \
+  /usr/include/c++/16/charconv \
   /usr/include/c++/16/clocale \
   /usr/include/c++/16/compare \
   /usr/include/c++/16/concepts \
@@ -1088,8 +1107,6 @@ miniredis: /usr/lib/Scrt1.o \
 
 CMakeFiles/miniredis.dir/src/server.cpp.o:
 
-CMakeFiles/miniredis.dir/src/resp.cpp.o:
-
 CMakeFiles/miniredis.dir/src/command.cpp.o:
 
 /usr/lib/libmvec.so.1:
@@ -1118,6 +1135,8 @@ CMakeFiles/miniredis.dir/src/command.cpp.o:
 
 /usr/include/unistd.h:
 
+/usr/include/sys/time.h:
+
 /usr/include/sys/socket.h:
 
 /usr/include/netinet/in.h:
@@ -1142,15 +1161,35 @@ CMakeFiles/miniredis.dir/src/command.cpp.o:
 
 /usr/include/c++/16/ios:
 
+CMakeFiles/miniredis.dir/src/resp.cpp.o:
+
+/usr/include/c++/16/functional:
+
 /usr/include/c++/16/exception:
 
 /usr/include/c++/16/cstring:
+
+/usr/include/c++/16/bits/unique_ptr.h:
+
+/usr/include/c++/16/bits/this_thread_sleep.h:
 
 /usr/include/c++/16/bits/streambuf_iterator.h:
 
 /usr/include/c++/16/bits/streambuf.tcc:
 
 /usr/include/c++/16/bits/stdexcept_except.h:
+
+/usr/include/c++/16/bits/refwrap.h:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o:
+
+/usr/include/c++/16/bits/ostream.tcc:
+
+/usr/include/c++/16/bits/nested_exception.h:
+
+/usr/include/c++/16/bits/locale_facets.tcc:
+
+/usr/include/c++/16/bits/locale_classes.tcc:
 
 /usr/include/c++/16/bits/stl_algo.h:
 
@@ -1180,6 +1219,10 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/c++/16/bits/stl_construct.h:
 
+/usr/include/c++/16/bits/ostream_print.h:
+
+/usr/include/c++/16/bits/hashtable_policy.h:
+
 /usr/include/c++/16/bits/stringfwd.h:
 
 /usr/include/linux/stddef.h:
@@ -1190,9 +1233,9 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/c++/16/bits/utility.h:
 
-/usr/include/c++/16/bits/functexcept.h:
+/usr/include/c++/16/thread:
 
-/usr/include/bits/pthreadtypes-arch.h:
+/usr/include/c++/16/bits/functexcept.h:
 
 /usr/include/c++/16/cwctype:
 
@@ -1219,6 +1262,8 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 /usr/include/bits/stdlib-float.h:
 
 /usr/include/c++/16/ratio:
+
+/usr/include/c++/16/stop_token:
 
 /usr/include/c++/16/bits/algorithmfwd.h:
 
@@ -1282,13 +1327,13 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/c++/16/numbers:
 
+/usr/include/c++/16/bits/atomic_timed_wait.h:
+
 /usr/include/bits/endianness.h:
 
 /usr/include/bits/long-double.h:
 
 /usr/include/c++/16/mutex:
-
-/usr/include/c++/16/bits/std_mutex.h:
 
 /usr/include/c++/16/bits/iterator_concepts.h:
 
@@ -1301,6 +1346,12 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 /usr/include/bits/errno.h:
 
 /usr/include/c++/16/cstdlib:
+
+/usr/include/c++/16/bits/atomic_lockfree_defines.h:
+
+/usr/include/c++/16/bits/locale_facets.h:
+
+/usr/include/bits/struct_mutex.h:
 
 /usr/include/c++/16/bits/stdexcept_throw.h:
 
@@ -1325,10 +1376,6 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 /usr/include/bits/pthread_stack_min-dynamic.h:
 
 /usr/include/bits/types/time_t.h:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o:
-
-/usr/include/c++/16/bits/ostream.tcc:
 
 /usr/include/bits/types/clock_t.h:
 
@@ -1368,6 +1415,8 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/c++/16/bits/std_abs.h:
 
+/usr/include/c++/16/bits/std_function.h:
+
 /usr/include/c++/16/bits/exception.h:
 
 /usr/include/stdint.h:
@@ -1396,6 +1445,8 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/bits/floatn.h:
 
+/usr/include/c++/16/semaphore:
+
 /usr/include/asm/bitsperlong.h:
 
 /usr/include/c++/16/bits/new_except.h:
@@ -1422,7 +1473,13 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/c++/16/clocale:
 
-/usr/include/c++/16/bits/locale_classes.tcc:
+/usr/include/c++/16/bits/std_mutex.h:
+
+/usr/include/c++/16/bits/atomic_base.h:
+
+/usr/include/bits/pthreadtypes-arch.h:
+
+/usr/include/c++/16/bits/atomic_wait.h:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h:
 
@@ -1490,6 +1547,8 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/c++/16/bits/string_view.tcc:
 
+/usr/include/c++/16/bits/semaphore_base.h:
+
 /usr/include/asm-generic/errno.h:
 
 /usr/include/c++/16/bits/stl_vector.h:
@@ -1525,6 +1584,8 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 /usr/include/bits/types/struct_FILE.h:
 
 /usr/include/bits/environments.h:
+
+/usr/include/c++/16/bits/std_thread.h:
 
 /usr/include/c++/16/ctime:
 
@@ -1586,21 +1647,19 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/c++/16/pstl/pstl_config.h:
 
-/usr/include/c++/16/bits/hashtable_policy.h:
-
-/usr/include/c++/16/bits/ostream_print.h:
-
 /usr/include/bits/types/__fpos64_t.h:
 
 /usr/include/c++/16/string_view:
 
-/usr/include/c++/16/bits/nested_exception.h:
+/usr/include/c++/16/bits/binders.h:
 
 /usr/include/c++/16/bits/localefwd.h:
 
 /usr/include/c++/16/unordered_map:
 
 /usr/include/c++/16/vector:
+
+/usr/include/c++/16/array:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h:
 
@@ -1640,8 +1699,6 @@ CMakeFiles/miniredis.dir/src/store.cpp.o:
 
 /usr/include/sys/cdefs.h:
 
-/usr/include/sys/single_threaded.h:
-
 /usr/include/time.h:
 
 /usr/include/bits/socket.h:
@@ -1678,6 +1735,10 @@ CMakeFiles/miniredis.dir/src/main.cpp.o:
 
 /usr/include/bits/unistd_ext.h:
 
+/usr/include/sys/single_threaded.h:
+
+/usr/include/c++/16/atomic:
+
 /usr/include/c++/16/bits/basic_ios.h:
 
 /usr/include/c++/16/cstdint:
@@ -1687,9 +1748,3 @@ CMakeFiles/miniredis.dir/src/main.cpp.o:
 /usr/include/c++/16/bits/cxxabi_init_exception.h:
 
 /usr/include/c++/16/bits/ios_base.h:
-
-/usr/include/bits/struct_mutex.h:
-
-/usr/include/c++/16/bits/locale_facets.h:
-
-/usr/include/c++/16/bits/locale_facets.tcc:

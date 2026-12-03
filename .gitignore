@@ -15,5 +15,5 @@ miniredis
 .idea/
 
 # Testing code
-src/tmp.cpp
-src/test.py
+tests/
+
