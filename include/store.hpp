@@ -48,6 +48,10 @@ public:
     long long ttl(const std::string& key);
 
     bool persist(const std::string& key);
+
+    bool saveSnapshot(const std::string& filename);
+
+    bool loadSnapshot(const std::string& filename);
 };
 
 #endif

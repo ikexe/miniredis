@@ -16,4 +16,4 @@ miniredis
 
 # Testing code
 tests/
-
+dump.rdb

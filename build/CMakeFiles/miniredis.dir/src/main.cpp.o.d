@@ -190,4 +190,5 @@ CMakeFiles/miniredis.dir/src/main.cpp.o: \
  /usr/include/c++/16/bits/unicode.h \
  /usr/include/c++/16/bits/unicode-data.h \
  /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/server.hpp \
- /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/store.hpp
+ /home/ikexe/Projects/Winter\ '26/Self\ Projects/miniredis/include/store.hpp \
+ /usr/include/c++/16/iostream

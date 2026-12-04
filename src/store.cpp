@@ -2,6 +2,66 @@
 #include <charconv>
 #include <limits>
 #include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <fstream> 
+#include <unordered_map>
+#include <utility>
+
+
+namespace {
+    constexpr char MAGIC[8] = {'M', 'R', 'D', 'B', '0', '0', '0', '1'};
+    constexpr uint32_t VERSION = 1;
+
+    constexpr uint64_t MAX_ENTRIES = 1'000'000;
+    constexpr uint64_t MAX_FIELD_SIZE = 64ULL * 1024 * 1024;
+
+    template <typename T>
+    bool writeNumber(std::ofstream& out, T value) {
+        out.write(
+            reinterpret_cast<const char*>(&value),
+            sizeof(T)
+        );
+
+        return static_cast<bool>(out);
+    }
+
+    template <typename T>
+    bool readNumber(std::ifstream& in, T& value) {
+        in.read(
+            reinterpret_cast<char*>(&value),
+            sizeof(T)
+        );
+
+        return static_cast<bool>(in);
+    }
+
+    bool writeString(std::ofstream& out, const std::string& value) {
+        uint64_t length = value.size();
+
+        if (!writeNumber(out, length)) {
+            return false;
+        }
+
+        out.write(value.data(), static_cast<std::streamsize>(length));
+
+        return static_cast<bool>(out);
+    }
+
+    bool readString(std::ifstream& in, std::string& value) {
+        uint64_t length;
+
+        if (!readNumber(in, length) || length > MAX_FIELD_SIZE) {
+            return false;
+        }
+
+        value.resize(static_cast<size_t>(length));
+
+        in.read(value.data(), static_cast<std::streamsize>(length));
+
+        return static_cast<bool>(in);
+    }
+}
 
 bool Store::isExpired(const Entry& entry) const {
     if (!entry.expires_at.has_value()) {
@@ -201,3 +261,168 @@ bool Store::persist(const std::string& key) {
     it->second.expires_at.reset();
     return true;
 }
+
+
+bool Store::saveSnapshot(const std::string& filename) {
+    std::lock_guard<std::mutex> lock(mtx);
+
+    std::string temp_filename = filename + ".tmp";
+
+    std::ofstream out(temp_filename, std::ios::binary | std::ios::trunc);
+
+    if (!out) {
+        return false;
+    }
+
+    // Count only keys that have not expired.
+    uint64_t count = 0;
+
+
+    for (const auto& [key, entry] : data) {
+        if (!isExpired(entry)) {
+            count++;
+        }
+    }
+
+    out.write(MAGIC, sizeof(MAGIC));
+
+    if (!out || !writeNumber(out, VERSION) ||
+        !writeNumber(out, count)) {
+        out.close();
+        std::remove(temp_filename.c_str());
+        return false;
+    }
+
+    for (const auto& [key, entry] : data) {
+        if (isExpired(entry)) {
+            continue;
+        }
+
+        int64_t expiry = -1;
+
+        if (entry.expires_at.has_value()) {
+            auto milliseconds =
+                std::chrono::duration_cast<std::chrono::milliseconds>(
+                    entry.expires_at->time_since_epoch()
+                ).count();
+
+            expiry = milliseconds;
+        }
+
+        if (!writeString(out, key) ||
+            !writeString(out, entry.value) ||
+            !writeNumber(out, expiry)) {
+            out.close();
+            std::remove(temp_filename.c_str());
+            return false;
+        }
+    }
+
+    out.flush();
+
+    if (!out) {
+        out.close();
+        std::remove(temp_filename.c_str());
+        return false;
+    }
+
+    out.close();
+
+    if (!out) {
+        std::remove(temp_filename.c_str());
+        return false;
+    }
+
+    // Replace the old snapshot only after the new one is complete.
+    if (std::rename(temp_filename.c_str(), filename.c_str()) != 0) {
+        std::remove(temp_filename.c_str());
+        return false;
+    }
+
+    return true;
+}
+
+
+bool Store::loadSnapshot(const std::string& filename) {
+    std::ifstream in(filename, std::ios::binary);
+
+    // No snapshot is not an error. Start with an empty database.
+    if (!in) {
+        return true;
+    }
+
+    char magic[8];
+
+    in.read(magic, sizeof(magic));
+
+    if (!in || !std::equal(magic, magic + 8, MAGIC)) {
+        return false;
+    }
+
+    uint32_t version;
+    uint64_t count;
+
+    if (!readNumber(in, version) ||
+        !readNumber(in, count)) {
+        return false;
+    }
+
+    if (version != VERSION || count > MAX_ENTRIES) {
+        return false;
+    }
+
+    // Load into a temporary map first.
+    std::unordered_map<std::string, Entry> loaded_data;
+
+    auto now = std::chrono::system_clock::now();
+
+    for (uint64_t i = 0; i < count; i++) {
+        std::string key;
+        std::string value;
+        int64_t expiry;
+
+        if (!readString(in, key) ||
+            !readString(in, value) ||
+            !readNumber(in, expiry)) {
+            return false;
+        }
+
+        Entry entry;
+        entry.value = std::move(value);
+
+        if (expiry != -1) {
+            auto expiry_time =
+                std::chrono::system_clock::time_point(
+                    std::chrono::milliseconds(expiry)
+                );
+
+            // Do not restore keys that have already expired.
+            if (expiry_time <= now) {
+                continue;
+            }
+
+            entry.expires_at = expiry_time;
+        }
+
+        if (!loaded_data.emplace(std::move(key), std::move(entry)).second) {
+            return false;
+        }
+    }
+
+    // Reject unexpected trailing data.
+    char extra;
+    if (in.read(&extra, 1)) {
+        return false;
+    }
+
+    if (!in.eof()) {
+        return false;
+    }
+
+    // Replace the database only after the entire file is valid.
+    std::lock_guard<std::mutex> lock(mtx);
+    data = std::move(loaded_data);
+
+    return true;
+}
+

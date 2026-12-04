@@ -191,4 +191,8 @@ CMakeFiles/miniredis.dir/src/store.cpp.o: \
  /usr/include/c++/16/bits/unicode-data.h /usr/include/c++/16/algorithm \
  /usr/include/c++/16/bits/ranges_algo.h \
  /usr/include/c++/16/pstl/glue_algorithm_defs.h \
- /usr/include/c++/16/pstl/execution_defs.h
+ /usr/include/c++/16/pstl/execution_defs.h /usr/include/c++/16/fstream \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/basic_file.h \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++io.h \
+ /usr/include/c++/16/bits/fstream.tcc /usr/include/c++/16/utility \
+ /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/bits/intcmp.h
