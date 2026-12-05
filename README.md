@@ -255,15 +255,6 @@ These are preliminary results from a single run, not a comprehensive performance
 - No configurable memory limit or LRU eviction yet.
 - Uses a thread-per-client server model.
 
-## Planned Improvements
-
-- [ ] LRU eviction.
-- [ ] Configurable memory limits.
-- [ ] More comprehensive benchmarking.
-- [ ] Improved connection and thread management.
-- [ ] Additional automated tests.
-- [ ] Performance optimizations.
-
 ## Learning Goals
 
 This project explores practical concepts in:
