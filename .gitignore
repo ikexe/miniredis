@@ -15,5 +15,6 @@ miniredis
 .idea/
 
 # Testing code
-tests/
 dump.rdb
+dump.rdb.tmp
+
